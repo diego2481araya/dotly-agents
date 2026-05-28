@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   DotlyAgents — Design Tokens  ·  Brand Book v1.0 · Mayo 2026
+   ============================================================ */
+:root {
+  /* ── Base surfaces (dark, primary mode) ── */
+  --da-bg:            #0B0B10;
+  --da-bg-elevated:   #15151E;
+  --da-bg-card:       #1C1C28;
+  --da-bg-input:      #20202D;
+  --da-border:        #2A2A38;
+  --da-border-strong: #3A3A4A;
+
+  /* ── Text hierarchy ── */
+  --da-text:   #FAFAFA;
+  --da-text-2: #B8BCCB;
+  --da-text-3: #7A7F92;
+  --da-text-4: #5D6275;
+
+  /* ── Brand — Violet ── */
+  --da-violet:      #7C6BFF;
+  --da-violet-ink:  #1B1442;
+  --da-violet-soft: #2A2360;
+
+  /* ── Semantic accents ── */
+  --da-amber:     #F5B945;   /* pending / warning */
+  --da-amber-ink: #2B1F00;
+  --da-coral:     #FF6B5B;   /* negative / urgent */
+  --da-coral-ink: #340E07;
+  --da-mint:      #2BD9A6;   /* positive / success */
+  --da-mint-ink:  #00261B;
+  --da-sky:       #5CC4F5;   /* info / new */
+  --da-sky-ink:   #00263A;
+  --da-pearl:     #F4F0E6;
+
+  /* ── Pills on color cards ── */
+  --da-pill-pos: rgba(43,217,166,.18);
+  --da-pill-neg: rgba(255,107,91,.20);
+  --da-pill-neu: rgba(255,255,255,.12);
+
+  /* ── Typography ── */
+  --da-font-display: "Archivo", system-ui, sans-serif;
+  --da-font-ui:      "Manrope", system-ui, sans-serif;
+  --da-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── Motion ── */
+  --da-fast: 150ms;  --da-base: 250ms;  --da-slow: 400ms;
+  --da-ease-out: cubic-bezier(.2,.7,.2,1);
+  --da-ease-in:  cubic-bezier(.6,.05,.7,.2);
+  --da-ease-io:  cubic-bezier(.6,.05,.2,1);
+
+  /* ── Shadows ── */
+  --da-shadow-1: 0 1px 0 rgba(255,255,255,.04) inset, 0 1px 2px rgba(0,0,0,.4);
+  --da-shadow-2: 0 8px 24px rgba(0,0,0,.45);
+  --da-shadow-3: 0 24px 60px rgba(0,0,0,.55);
+  --da-glow:     0 0 0 1px rgba(124,107,255,.35), 0 12px 40px rgba(124,107,255,.18);
+
+  /* ── Radius ── */
+  --da-r-1: 6px;  --da-r-2: 10px;  --da-r-3: 14px;
+  --da-r-4: 20px; --da-r-5: 28px;
+
+  /* ── shadcn/ui compat — mapped to DA tokens ── */
+  --background:           var(--da-bg);
+  --foreground:           var(--da-text);
+  --card:                 var(--da-bg-card);
+  --card-foreground:      var(--da-text);
+  --popover:              var(--da-bg-elevated);
+  --popover-foreground:   var(--da-text);
+  --primary:              var(--da-violet);
+  --primary-foreground:   #ffffff;
+  --secondary:            var(--da-bg-elevated);
+  --secondary-foreground: var(--da-text);
+  --muted:                var(--da-bg-elevated);
+  --muted-foreground:     var(--da-text-3);
+  --accent:               var(--da-violet-soft);
+  --accent-foreground:    var(--da-text);
+  --destructive:          var(--da-coral);
+  --border:               var(--da-border);
+  --input:                var(--da-bg-input);
+  --ring:                 var(--da-violet);
+  --radius:               0.875rem;
+
+  --sidebar:                      var(--da-bg-elevated);
+  --sidebar-foreground:           var(--da-text);
+  --sidebar-primary:              var(--da-violet);
+  --sidebar-primary-foreground:   #ffffff;
+  --sidebar-accent:               var(--da-violet-soft);
+  --sidebar-accent-foreground:    var(--da-text);
+  --sidebar-border:               var(--da-border);
+  --sidebar-ring:                 var(--da-violet);
+
+  color-scheme: dark;
+}
+
+/* ── Tailwind v4 theme — DA color utilities ── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans:    var(--da-font-ui);
+  --font-mono:    var(--da-font-mono);
+  --font-display: var(--da-font-display);
+
+  /* DA surface colors → bg-da-bg, bg-da-card, etc. */
+  --color-da-bg:            #0B0B10;
+  --color-da-bg-elevated:   #15151E;
+  --color-da-bg-card:       #1C1C28;
+  --color-da-bg-input:      #20202D;
+  --color-da-border:        #2A2A38;
+  --color-da-border-strong: #3A3A4A;
+  --color-da-text:          #FAFAFA;
+  --color-da-text-2:        #B8BCCB;
+  --color-da-text-3:        #7A7F92;
+  --color-da-text-4:        #5D6275;
+  --color-da-violet:        #7C6BFF;
+  --color-da-violet-soft:   #2A2360;
+  --color-da-amber:         #F5B945;
+  --color-da-coral:         #FF6B5B;
+  --color-da-mint:          #2BD9A6;
+  --color-da-sky:           #5CC4F5;
+  --color-da-pearl:         #F4F0E6;
+
+  --color-sidebar-ring:               var(--sidebar-ring);
+  --color-sidebar-border:             var(--sidebar-border);
+  --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
+  --color-sidebar-accent:             var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary:            var(--sidebar-primary);
+  --color-sidebar-foreground:         var(--sidebar-foreground);
+  --color-sidebar:                    var(--sidebar);
+  --color-ring:               var(--ring);
+  --color-input:              var(--input);
+  --color-border:             var(--border);
+  --color-destructive:        var(--destructive);
+  --color-accent-foreground:  var(--accent-foreground);
+  --color-accent:             var(--accent);
+  --color-muted-foreground:   var(--muted-foreground);
+  --color-muted:              var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary:          var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary:            var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover:            var(--popover);
+  --color-card-foreground:    var(--card-foreground);
+  --color-card:               var(--card);
+
+  --radius-sm:  calc(var(--radius) * 0.5);
+  --radius-md:  calc(var(--radius) * 0.7);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    background: var(--da-bg);
+    color: var(--da-text);
+    font-family: var(--da-font-ui);
+  }
+
+  /* DA card fills */
+  .da-card-violet { background: var(--da-violet); color: #fff; }
+  .da-card-amber  { background: var(--da-amber);  color: var(--da-amber-ink); }
+  .da-card-coral  { background: var(--da-coral);  color: #fff; }
+  .da-card-mint   { background: var(--da-mint);   color: var(--da-mint-ink); }
+
+  /* DA status pills */
+  .da-status-new       { background: rgba(92,196,245,.16);  color: var(--da-sky); }
+  .da-status-await     { background: rgba(245,185,69,.16);  color: var(--da-amber); }
+  .da-status-active    { background: rgba(43,217,166,.16);  color: var(--da-mint); }
+  .da-status-urgent    { background: rgba(255,107,91,.16);  color: var(--da-coral); }
+
+  /* DA hover lift */
+  .da-hover-lift {
+    transition: transform var(--da-base) var(--da-ease-out),
+                box-shadow var(--da-base) var(--da-ease-out);
+  }
+  .da-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--da-shadow-3);
+  }
+
+  /* Overline / mono label utility */
+  .da-overline {
+    font-family: var(--da-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--da-text-3);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Marquee ticker */
+  @keyframes da-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .da-marquee {
+    animation: da-marquee 40s linear infinite;
+    will-change: transform;
+    display: flex;
+    min-width: max-content;
+  }
+  .da-marquee:hover { animation-play-state: paused; }
+
+  /* Floating blobs */
+  @keyframes da-float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50%       { transform: translateY(-18px) scale(1.04); }
+  }
+  .da-float-1 { animation: da-float 8s ease-in-out infinite; }
+  .da-float-2 { animation: da-float 11s ease-in-out infinite 2s; }
+  .da-float-3 { animation: da-float 14s ease-in-out infinite 5s; }
+
+  /* Network pulse */
+  @keyframes da-pulse-node {
+    0%, 100% { opacity: 0.7; r: 8; }
+    50%       { opacity: 1;   r: 10; }
+  }
+}
