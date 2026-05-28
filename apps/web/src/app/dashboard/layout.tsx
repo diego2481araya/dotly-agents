@@ -1,9 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { LayoutDashboard, Bot, TrendingUp, Users, DollarSign } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { LayoutDashboard, Bot, TrendingUp, Users, DollarSign, LogOut, GitBranch } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { createClient } from "@/lib/supabase/client"
 
 /* DA Logo — hub-and-satellites glyph from Brand Book */
 function DotlyGlyph({ size = 28 }: { size?: number }) {
@@ -28,6 +29,7 @@ function DotlyGlyph({ size = 28 }: { size?: number }) {
 const navItems = [
   { href: "/dashboard",          label: "Inicio",     icon: LayoutDashboard },
   { href: "/dashboard/agents",   label: "Agentes",    icon: Bot },
+  { href: "/dashboard/pipeline", label: "Pipeline",   icon: GitBranch },
   { href: "/dashboard/strategy", label: "Estrategia", icon: TrendingUp },
   { href: "/dashboard/sales",    label: "Ventas",     icon: Users },
   { href: "/dashboard/finance",  label: "Finanzas",   icon: DollarSign },
@@ -35,6 +37,14 @@ const navItems = [
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const router = useRouter()
+  const supabase = createClient()
+
+  async function handleSignOut() {
+    await supabase.auth.signOut()
+    router.push("/login")
+    router.refresh()
+  }
 
   return (
     <div
@@ -59,61 +69,135 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </span>
         </Link>
 
-        <div
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
-          style={{
-            background: "rgba(43,217,166,.12)",
-            color: "var(--da-mint)",
-            fontFamily: "var(--da-font-mono)",
-            fontSize: "11px",
-            letterSpacing: "0.04em",
-          }}
-        >
-          <span
-            className="w-1.5 h-1.5 rounded-full animate-pulse"
-            style={{ background: "var(--da-mint)" }}
-          />
-          LIVE
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+            style={{
+              background: "rgba(43,217,166,.12)",
+              color: "var(--da-mint)",
+              fontFamily: "var(--da-font-mono)",
+              fontSize: "11px",
+              letterSpacing: "0.04em",
+            }}
+          >
+            <span
+              className="w-1.5 h-1.5 rounded-full animate-pulse"
+              style={{ background: "var(--da-mint)" }}
+            />
+            LIVE
+          </div>
+          <button
+            onClick={handleSignOut}
+            title="Cerrar sesión"
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              color: "var(--da-text-4)",
+              display: "flex",
+              padding: "4px",
+              borderRadius: "6px",
+              transition: "color 150ms ease",
+            }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "var(--da-coral)")}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "var(--da-text-4)")}
+          >
+            <LogOut size={16} />
+          </button>
         </div>
       </header>
 
-      {/* ── Main content ── */}
-      <main className="flex-1 overflow-y-auto pb-20">
-        {children}
-      </main>
+      {/* ── Body: sidebar + content ── */}
+      <div className="flex flex-1 overflow-hidden">
 
-      {/* ── Bottom navigation ── */}
+        {/* Desktop sidebar */}
+        <aside
+          className="hidden lg:flex flex-col w-56 border-r shrink-0"
+          style={{
+            background: "var(--da-bg-elevated)",
+            borderColor: "var(--da-border)",
+            height: "calc(100vh - 56px)",
+            position: "sticky",
+            top: "56px",
+            overflowY: "auto",
+          }}
+        >
+          <nav className="p-3 flex flex-col gap-0.5 flex-1">
+            {navItems.map((item) => {
+              const Icon = item.icon
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all"
+                  style={{
+                    color: isActive ? "var(--da-violet)" : "var(--da-text-3)",
+                    background: isActive ? "rgba(124,107,255,.10)" : "transparent",
+                    fontFamily: "var(--da-font-ui)",
+                    fontSize: "13.5px",
+                    fontWeight: isActive ? 600 : 400,
+                  }}
+                >
+                  <Icon size={17} />
+                  {item.label}
+                </Link>
+              )
+            })}
+          </nav>
+          <div className="p-3 border-t" style={{ borderColor: "var(--da-border)" }}>
+            <button
+              onClick={handleSignOut}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl w-full transition-all"
+              style={{
+                fontFamily: "var(--da-font-ui)",
+                fontSize: "13.5px",
+                color: "var(--da-text-4)",
+                background: "transparent",
+              }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--da-coral)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--da-text-4)")}
+            >
+              <LogOut size={17} /> Cerrar sesión
+            </button>
+          </div>
+        </aside>
+
+        {/* Main content */}
+        <main className="flex-1 overflow-y-auto pb-20 lg:pb-0">
+          {children}
+        </main>
+      </div>
+
+      {/* ── Mobile bottom nav ── */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-50 border-t px-2 py-2"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t px-1 py-1.5"
         style={{
           background: "var(--da-bg-elevated)",
           borderColor: "var(--da-border)",
         }}
       >
-        <div className="flex items-center justify-around max-w-md mx-auto">
+        <div className="flex items-center justify-around max-w-lg mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon
             const isActive = pathname === item.href
-
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors"
+                className="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl transition-all"
                 style={{
                   color: isActive ? "var(--da-violet)" : "var(--da-text-4)",
                   background: isActive ? "rgba(124,107,255,.10)" : "transparent",
-                  transition: `color var(--da-fast) var(--da-ease-out), background var(--da-fast) var(--da-ease-out)`,
                 }}
               >
-                <Icon size={20} />
+                <Icon size={18} />
                 <span
                   style={{
-                    fontSize: "10px",
+                    fontSize: "9px",
                     fontFamily: "var(--da-font-mono)",
                     letterSpacing: "0.04em",
                     textTransform: "uppercase",
-                    fontWeight: 500,
                   }}
                 >
                   {item.label}

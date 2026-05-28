@@ -12,3 +12,4 @@ venv
 .expo
 .DS_Store
 imagenes inspiracion/
+.vercel
